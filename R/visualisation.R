@@ -1,0 +1,251 @@
+#' Plot longitudinal observations and predicted survival curve for one individual
+#'
+#' Produces a single-panel plot with a common time axis. The left of the
+#' landmark dashed line shows the individual's observed longitudinal
+#' measurements; the right shows their predicted survival curve. The summary
+#' value at the landmark that feeds into the survival sub-model is highlighted.
+#'
+#' @param x An object of class \code{\link{LandmarkAnalysis}}.
+#' @param id Identifier of the individual to plot. Must match a value in the
+#'   column \code{x@@ids}.
+#' @param landmark Numeric landmark time.
+#' @param dynamic_covariate Character name of the dynamic covariate to display.
+#' @param horizon Numeric horizon time. If \code{NULL} (default), uses the
+#'   single available horizon for \code{landmark}; errors when multiple
+#'   horizons are available.
+#' @param train Logical. If \code{TRUE} (default), uses in-sample predictions.
+#'   If \code{FALSE}, uses out-of-sample predictions (requires
+#'   \code{validation_fold > 0} in \code{\link{predict_survival}}).
+#' @param ... Additional arguments (not currently used).
+#'
+#' @returns A \code{\link[ggplot2]{ggplot}} object.
+#' @export
+#' @importFrom ggplot2 ggplot geom_line geom_point geom_vline aes scale_y_continuous sec_axis xlab ggtitle theme_bw geom_segment
+#'
+#' @examples
+setMethod(
+  "plot",
+  "LandmarkAnalysis",
+  function(
+    x,
+    id,
+    landmark,
+    dynamic_covariate,
+    horizon = NULL,
+    train = TRUE,
+    ...
+  ) {
+    .env <- NULL
+    # ---- Input validation ----
+    if (missing(id) || is.null(id)) {
+      stop("@id is required.")
+    }
+    if (missing(landmark) || !is.numeric(landmark) || length(landmark) != 1) {
+      stop("@landmark must be a single numeric value.")
+    }
+    if (!(landmark %in% x@landmarks)) {
+      stop(paste(
+        "Risk set for landmark time",
+        landmark,
+        "has not been computed."
+      ))
+    }
+    if (missing(dynamic_covariate) || is.null(dynamic_covariate)) {
+      stop("@dynamic_covariate is required.")
+    }
+    predictions_slot <- if (train) {
+      x@survival_predictions
+    } else {
+      x@survival_predictions_test
+    }
+    if (length(predictions_slot) == 0) {
+      stop(
+        if (train) {
+          "No survival predictions found. Call predict_survival() first."
+        } else {
+          "No out-of-sample survival predictions found. Call predict_survival() with validation_fold > 0."
+        }
+      )
+    }
+
+    # ---- Resolve horizon ----
+    available <- grep(
+      paste0("^", landmark, "-"),
+      names(predictions_slot),
+      value = TRUE
+    )
+    if (length(available) == 0) {
+      stop(paste(
+        "No survival predictions available for landmark time",
+        landmark
+      ))
+    }
+    if (is.null(horizon)) {
+      if (length(available) == 1) {
+        model_name <- available
+        horizon <- as.numeric(sub(paste0(landmark, "-"), "", model_name))
+      } else {
+        stop(paste0(
+          "Multiple horizons available for landmark ",
+          landmark,
+          ": ",
+          paste(available, collapse = ", "),
+          ". Please specify @horizon."
+        ))
+      }
+    } else {
+      model_name <- paste0(landmark, "-", horizon)
+      if (!(model_name %in% names(predictions_slot))) {
+        stop(paste(
+          "No survival predictions for landmark",
+          landmark,
+          "and horizon",
+          horizon
+        ))
+      }
+    }
+
+    # ---- Longitudinal observations ----
+    obs_data <- x@data_dynamic[[dynamic_covariate]] |>
+      dplyr::filter(.data[[x@ids]] == .env$id, .data[[x@times]] <= landmark)
+
+    if (nrow(obs_data) == 0) {
+      stop(paste(
+        "No observations found for individual",
+        id,
+        "at or before landmark time",
+        landmark
+      ))
+    }
+
+    # ---- Predicted value at landmark (optional) ----
+    long_preds <- if (train) {
+      x@longitudinal_predictions[[as.character(landmark)]][[dynamic_covariate]]
+    } else {
+      x@longitudinal_predictions_test[[as.character(landmark)]][[
+        dynamic_covariate
+      ]]
+    }
+    pred_at_landmark <- if (is.null(long_preds)) {
+      NULL
+    } else if (is.data.frame(long_preds)) {
+      as.numeric(long_preds[as.character(id), 1L])
+    } else {
+      as.numeric(long_preds[as.character(id)])
+    }
+
+    # ---- Individual-specific survival curve ----
+    dataset <- if (train) {
+      x@survival_datasets[[model_name]]
+    } else {
+      x@survival_datasets_test[[model_name]]
+    }
+    sf <- predictions_slot[[model_name]]
+    id_idx <- which(dataset[[x@ids]] == id)
+    if (length(id_idx) == 0L) {
+      stop(paste(
+        "Individual",
+        id,
+        "not found in survival dataset for",
+        model_name
+      ))
+    }
+
+    n_pts <- 200L
+    surv_times_rel <- seq(0, horizon - landmark, length.out = n_pts)
+    sfit <- summary(sf, times = surv_times_rel)
+    surv_mat <- matrix(sfit$surv, nrow = n_pts, ncol = nrow(dataset))
+    surv_df <- data.frame(
+      time = surv_times_rel + landmark,
+      surv = surv_mat[, id_idx]
+    )
+
+    # ---- Y-axis range (longitudinal scale with a small buffer) ----
+    y_vals <- c(
+      obs_data[[x@measurements]],
+      if (!is.null(pred_at_landmark)) pred_at_landmark
+    )
+    y_raw <- range(y_vals, na.rm = TRUE)
+    y_buf <- max(0.05 * diff(y_raw), 0.5)
+    y_min <- y_raw[1L] - y_buf
+    y_max <- y_raw[2L] + y_buf
+
+    # Scale survival [0, 1] -> [y_min, y_max] for plotting on primary axis
+    surv_df$surv_scaled <- surv_df$surv * (y_max - y_min) + y_min
+
+    # ---- Assemble plot ----
+    myplot <- ggplot2::ggplot() +
+      # Survival curve
+      ggplot2::geom_line(
+        data = surv_df,
+        ggplot2::aes(x = .data[["time"]], y = .data[["surv_scaled"]]),
+        colour = "steelblue",
+        linewidth = 0.8
+      ) +
+      # Observed longitudinal measurements
+      ggplot2::geom_point(
+        data = obs_data,
+        ggplot2::aes(x = .data[[x@times]], y = .data[[x@measurements]])
+      ) +
+      # Vertical dashed line separating longitudinal from survival
+      ggplot2::geom_vline(
+        xintercept = landmark,
+        linetype = "dashed",
+        colour = "grey40"
+      ) +
+      # Predicted value at landmark (diamond, highlighted; only if available)
+      (if (!is.null(pred_at_landmark)) {
+        ggplot2::geom_point(
+          data = data.frame(t = landmark, p = pred_at_landmark),
+          ggplot2::aes(x = .data[["t"]], y = .data[["p"]]),
+          colour = "tomato",
+          size = 4L,
+          shape = 18L
+        )
+      }) +
+      ggplot2::scale_y_continuous(
+        name = dynamic_covariate,
+        limits = c(y_min, y_max),
+        sec.axis = ggplot2::sec_axis(
+          ~ (. - y_min) / (y_max - y_min),
+          name = "Survival probability",
+          breaks = c(0, 0.25, 0.5, 0.75, 1),
+          labels = c("0", "0.25", "0.50", "0.75", "1")
+        )
+      ) +
+      ggplot2::xlab("Time") +
+      ggplot2::ggtitle(paste("Patient", id)) +
+      ggplot2::theme_bw()
+
+    # Dashed segment from last observation to landmark summary value (LOCF only)
+    is_locf <- is.null(
+      x@longitudinal_fits[[as.character(landmark)]][[dynamic_covariate]]
+    )
+    if (is_locf && !is.null(pred_at_landmark)) {
+      last_obs_time <- obs_data |>
+        dplyr::arrange(.data[[x@times]]) |>
+        dplyr::slice_tail(n = 1L) |>
+        dplyr::pull(x@times)
+      myplot <- myplot +
+        ggplot2::geom_segment(
+          data = data.frame(
+            x = last_obs_time,
+            xend = landmark,
+            y = pred_at_landmark,
+            yend = pred_at_landmark
+          ),
+          ggplot2::aes(
+            x = .data[["x"]],
+            xend = .data[["xend"]],
+            y = .data[["y"]],
+            yend = .data[["yend"]]
+          ),
+          colour = "orange",
+          linetype = "dashed",
+          linewidth = 0.8
+        )
+    }
+
+    myplot
+  }
+)
