@@ -494,26 +494,26 @@ part of the original dataset for validation.</p>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; Linear mixed model fit by REML [&#39;lmerMod&#39;]</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; Formula: value ~ prevOI + obstime + (obstime | patient)</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;    Data: dataframe</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 4263.201</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 4254.095</span></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; Random effects:</span></span>
 <span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Std.Dev. Corr </span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 4.1584        </span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;           obstime     0.2392   -0.09</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  Residual             1.6223        </span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Number of obs: 853, groups:  patient, 321</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 4.1594        </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;           obstime     0.2385   -0.09</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  Residual             1.6248        </span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Number of obs: 851, groups:  patient, 320</span></span>
 <span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; Fixed Effects:</span></span>
 <span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; (Intercept)   prevOIAIDS      obstime  </span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;     10.3201      -4.3287      -0.1757</span></span></code></pre></div>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;      10.321       -4.311       -0.176</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">summary</span>(landmarking_object, <span class="at">type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">landmark =</span> <span class="dv">6</span>, <span class="at">horizon =</span> <span class="dv">18</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = x@survival_datasets[[paste0(landmarks, </span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;     &quot;-&quot;, horizons)]], model = TRUE, x = TRUE)</span></span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z   p</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.2081    1.2313   0.2007 1.037 0.3</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z     p</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.2306    1.2594   0.2019 1.142 0.253</span></span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; Likelihood ratio test=1.08  on 1 df, p=0.299</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; n= 321, number of events= 100</span></span></code></pre></div>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; Likelihood ratio test=1.31  on 1 df, p=0.2522</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; n= 320, number of events= 99</span></span></code></pre></div>
 <p>Here are the in-sample performance metrics:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">performance_metrics</span>(</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>  landmarking_object,</span>
@@ -522,12 +522,12 @@ part of the original dataset for validation.</p>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>  <span class="at">auc_t =</span> <span class="cn">TRUE</span>, <span class="at">c_index =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>  <span class="at">h_times =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">12</span>)</span>
 <span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>)</span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07967156 0.1630371 0.2313983 0.5194303 0.5381293</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10531988 0.1699368 0.2449021 0.5118598 0.5353575</span></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 6-18 0.4853891</span></span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4644064</span></span></code></pre></div>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07725955 0.1614473 0.2309560 0.5293336 0.5424304</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10304433 0.1683295 0.2449509 0.5118598 0.5396523</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; 6-18 0.4876483</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4661287</span></span></code></pre></div>
 <p>Out-of-sample performance metrics can be obtained by specifying
 <code>train = FALSE</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">performance_metrics</span>(</span>
@@ -538,10 +538,10 @@ part of the original dataset for validation.</p>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="at">h_times =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">12</span>),</span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">train =</span> <span class="cn">FALSE</span></span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>)</span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07655582 0.1744548 0.2385842 0.6400376 0.6126645</span></span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.08189975 0.1732424 0.2365391 0.6458753 0.6614730</span></span>
-<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07650806 0.1743734 0.2385928 0.6400376 0.6126645</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.08163087 0.1728349 0.2370645 0.6458753 0.6614730</span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
 <span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5646015</span></span>
 <span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4347708</span></span></code></pre></div>
 </div>
@@ -602,43 +602,43 @@ cross-validation:</p>
 <span id="cb12-38"><a href="#cb12-38" tabindex="-1"></a></span>
 <span id="cb12-39"><a href="#cb12-39" tabindex="-1"></a>metrics</span>
 <span id="cb12-40"><a href="#cb12-40" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07430174 0.1628066 0.2331222 0.5165677 0.5332049</span></span>
-<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10693845 0.1686616 0.2472218 0.5129526 0.5464116</span></span>
-<span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
-<span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a><span class="co">#&gt; 6-18 0.4909934</span></span>
-<span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4711122</span></span>
+<span id="cb12-41"><a href="#cb12-41" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb12-42"><a href="#cb12-42" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07184892 0.1612296 0.2326964 0.5273167 0.5375056</span></span>
+<span id="cb12-43"><a href="#cb12-43" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10469373 0.1670153 0.2473288 0.5129526 0.5509932</span></span>
+<span id="cb12-44"><a href="#cb12-44" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
+<span id="cb12-45"><a href="#cb12-45" tabindex="-1"></a><span class="co">#&gt; 6-18 0.4932091</span></span>
+<span id="cb12-46"><a href="#cb12-46" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4728190</span></span>
 <span id="cb12-47"><a href="#cb12-47" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-48"><a href="#cb12-48" tabindex="-1"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07878887 0.1649606 0.2357098 0.5245006 0.5430452</span></span>
-<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10599282 0.1717609 0.2397350 0.5231481 0.5536476</span></span>
-<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
-<span id="cb12-53"><a href="#cb12-53" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5008851</span></span>
-<span id="cb12-54"><a href="#cb12-54" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4908798</span></span>
+<span id="cb12-49"><a href="#cb12-49" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb12-50"><a href="#cb12-50" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07638709 0.1633966 0.2353011 0.5344016 0.5472043</span></span>
+<span id="cb12-51"><a href="#cb12-51" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.10373758 0.1701512 0.2395004 0.5231481 0.5579315</span></span>
+<span id="cb12-52"><a href="#cb12-52" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
+<span id="cb12-53"><a href="#cb12-53" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5030073</span></span>
+<span id="cb12-54"><a href="#cb12-54" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4927184</span></span>
 <span id="cb12-55"><a href="#cb12-55" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-56"><a href="#cb12-56" tabindex="-1"></a><span class="co">#&gt; [[3]]</span></span>
-<span id="cb12-57"><a href="#cb12-57" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb12-58"><a href="#cb12-58" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07071204 0.1598846 0.2288635 0.5448391 0.5714684</span></span>
-<span id="cb12-59"><a href="#cb12-59" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09567283 0.1690807 0.2444550 0.5446251 0.5772778</span></span>
-<span id="cb12-60"><a href="#cb12-60" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
-<span id="cb12-61"><a href="#cb12-61" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5021795</span></span>
-<span id="cb12-62"><a href="#cb12-62" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4210204</span></span>
+<span id="cb12-57"><a href="#cb12-57" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb12-58"><a href="#cb12-58" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.06823000 0.1582112 0.2283218 0.5564865 0.5760020</span></span>
+<span id="cb12-59"><a href="#cb12-59" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09329432 0.1673781 0.2447129 0.5531478 0.5817774</span></span>
+<span id="cb12-60"><a href="#cb12-60" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
+<span id="cb12-61"><a href="#cb12-61" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5044216</span></span>
+<span id="cb12-62"><a href="#cb12-62" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4228088</span></span>
 <span id="cb12-63"><a href="#cb12-63" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-64"><a href="#cb12-64" tabindex="-1"></a><span class="co">#&gt; [[4]]</span></span>
-<span id="cb12-65"><a href="#cb12-65" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
+<span id="cb12-65"><a href="#cb12-65" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
 <span id="cb12-66"><a href="#cb12-66" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.08955414 0.1686272 0.2363873 0.5502151 0.5302593</span></span>
-<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09355146 0.1656261 0.2322180 0.5037594 0.5340163</span></span>
-<span id="cb12-68"><a href="#cb12-68" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
+<span id="cb12-67"><a href="#cb12-67" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09112097 0.1639479 0.2318162 0.5037594 0.5385344</span></span>
+<span id="cb12-68"><a href="#cb12-68" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
 <span id="cb12-69"><a href="#cb12-69" tabindex="-1"></a><span class="co">#&gt; 6-18 0.4867656</span></span>
-<span id="cb12-70"><a href="#cb12-70" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4807579</span></span>
+<span id="cb12-70"><a href="#cb12-70" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4831339</span></span>
 <span id="cb12-71"><a href="#cb12-71" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb12-72"><a href="#cb12-72" tabindex="-1"></a><span class="co">#&gt; [[5]]</span></span>
-<span id="cb12-73"><a href="#cb12-73" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(3)    AUC(6)</span></span>
-<span id="cb12-74"><a href="#cb12-74" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.08130580 0.1681432 0.2359809 0.5782629 0.5907356</span></span>
-<span id="cb12-75"><a href="#cb12-75" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09911599 0.1739465 0.2599817 0.5934627 0.5997129</span></span>
-<span id="cb12-76"><a href="#cb12-76" tabindex="-1"></a><span class="co">#&gt;        AUC(12)</span></span>
-<span id="cb12-77"><a href="#cb12-77" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5300017</span></span>
+<span id="cb12-73"><a href="#cb12-73" tabindex="-1"></a><span class="co">#&gt;      landmark horizon   Brier(9) Brier(12) Brier(18)    AUC(9)   AUC(12)</span></span>
+<span id="cb12-74"><a href="#cb12-74" tabindex="-1"></a><span class="co">#&gt; 6-18        6      18 0.07884724 0.1664794 0.2354732 0.5893467 0.5951622</span></span>
+<span id="cb12-75"><a href="#cb12-75" tabindex="-1"></a><span class="co">#&gt; 8-20        8      20 0.09911599 0.1739465 0.2599817 0.5841044 0.5997129</span></span>
+<span id="cb12-76"><a href="#cb12-76" tabindex="-1"></a><span class="co">#&gt;        AUC(18)</span></span>
+<span id="cb12-77"><a href="#cb12-77" tabindex="-1"></a><span class="co">#&gt; 6-18 0.5322901</span></span>
 <span id="cb12-78"><a href="#cb12-78" tabindex="-1"></a><span class="co">#&gt; 8-20 0.4345596</span></span></code></pre></div>
 </div>
 
