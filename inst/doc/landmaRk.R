@@ -5,7 +5,7 @@ knitr::opts_chunk$set(
 )
 
 ## ----pipeline-diagram, echo = FALSE, out.width = "100%", fig.cap="Diagram of the landmaRk package pipeline"----
-knitr::include_graphics(system.file("diagram.svg", package = "landmaRk"))
+knitr::include_graphics("diagram.svg")
 
 ## ----setup--------------------------------------------------------------------
 set.seed(123)
@@ -99,7 +99,7 @@ landmarking_object <- landmarking_object |>
   fit_longitudinal(
     landmarks = c(6, 8),
     method = "lme4",
-    formula = value ~ prevOI + obstime + (obstime | patient),
+    formula = value ~ prevOI + obstime + (1 | patient),
     dynamic_covariates = c("CD4")
   ) |>
   predict_longitudinal(

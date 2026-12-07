@@ -575,8 +575,8 @@ specifying <code>type = &quot;survival&quot;</code>, in addition to a landmark a
 a horizon.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">summary</span>(landmarking_object, <span class="at">type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">landmark =</span> <span class="dv">6</span>, <span class="at">horizon =</span> <span class="dv">18</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = x@survival_datasets[[paste0(landmarks, </span></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;     &quot;-&quot;, horizons)]], model = TRUE, x = TRUE)</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = data, model = TRUE, </span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;     x = TRUE)</span></span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z      p</span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.3306    1.3918   0.1793 1.843 0.0653</span></span>
@@ -635,7 +635,7 @@ model section.</p></li>
 <span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="fu">fit_longitudinal</span>(</span>
 <span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>    <span class="at">landmarks =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>),</span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lme4&quot;</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (obstime <span class="sc">|</span> patient),</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>    <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient),</span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>    <span class="at">dynamic_covariates =</span> <span class="fu">c</span>(<span class="st">&quot;CD4&quot;</span>)</span>
 <span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a>  <span class="fu">predict_longitudinal</span>(</span>
@@ -661,22 +661,21 @@ display the results.</p>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a>        <span class="at">landmark =</span> <span class="dv">6</span>,</span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>        <span class="at">dynamic_covariate =</span> <span class="st">&quot;CD4&quot;</span>)</span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="co">#&gt; Linear mixed model fit by REML [&#39;lmerMod&#39;]</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; Formula: value ~ prevOI + obstime + (obstime | patient)</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="co">#&gt; Formula: value ~ prevOI + obstime + (1 | patient)</span></span>
 <span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="co">#&gt;    Data: dataframe</span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 5298.972</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 5304.865</span></span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="co">#&gt; Random effects:</span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Std.Dev. Corr</span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 3.9915       </span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt;           obstime     0.2085   0.00</span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt;  Residual             1.6926       </span></span>
-<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1058, groups:  patient, 403</span></span>
-<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; Fixed Effects:</span></span>
-<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt; (Intercept)   prevOIAIDS      obstime  </span></span>
-<span id="cb12-17"><a href="#cb12-17" tabindex="-1"></a><span class="co">#&gt;     10.4447      -4.5162      -0.1788</span></span></code></pre></div>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Std.Dev.</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 4.005   </span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="co">#&gt;  Residual             1.804   </span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="co">#&gt; Number of obs: 1058, groups:  patient, 403</span></span>
+<span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="co">#&gt; Fixed Effects:</span></span>
+<span id="cb12-15"><a href="#cb12-15" tabindex="-1"></a><span class="co">#&gt; (Intercept)   prevOIAIDS      obstime  </span></span>
+<span id="cb12-16"><a href="#cb12-16" tabindex="-1"></a><span class="co">#&gt;     10.4445      -4.5148      -0.1793</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">summary</span>(landmarking_object, <span class="at">type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">landmark =</span> <span class="dv">6</span>, <span class="at">horizon =</span> <span class="dv">18</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = x@survival_datasets[[paste0(landmarks, </span></span>
-<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;     &quot;-&quot;, horizons)]], model = TRUE, x = TRUE)</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = data, model = TRUE, </span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;     x = TRUE)</span></span>
 <span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z      p</span></span>
 <span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.3306    1.3918   0.1793 1.843 0.0653</span></span>
@@ -773,7 +772,7 @@ model.</p></li>
 <span id="cb17-7"><a href="#cb17-7" tabindex="-1"></a><span class="co">#&gt;  </span></span>
 <span id="cb17-8"><a href="#cb17-8" tabindex="-1"></a><span class="co">#&gt; hlme(fixed = value ~ obstime + prevOI, mixture = ~obstime + prevOI, </span></span>
 <span id="cb17-9"><a href="#cb17-9" tabindex="-1"></a><span class="co">#&gt;     random = ~obstime, subject = &quot;patient&quot;, classmb = ~1, ng = 2, </span></span>
-<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;     nwg = TRUE, maxiter = 24000, returndata = TRUE)</span></span>
+<span id="cb17-10"><a href="#cb17-10" tabindex="-1"></a><span class="co">#&gt;     idiag = FALSE, nwg = TRUE, maxiter = 24000, returndata = TRUE)</span></span>
 <span id="cb17-11"><a href="#cb17-11" tabindex="-1"></a><span class="co">#&gt;  </span></span>
 <span id="cb17-12"><a href="#cb17-12" tabindex="-1"></a><span class="co">#&gt; Statistical Model: </span></span>
 <span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="co">#&gt;      Dataset: NULL </span></span>
@@ -785,9 +784,9 @@ model.</p></li>
 <span id="cb17-19"><a href="#cb17-19" tabindex="-1"></a><span class="co">#&gt; Iteration process: </span></span>
 <span id="cb17-20"><a href="#cb17-20" tabindex="-1"></a><span class="co">#&gt;      Convergence criteria satisfied </span></span>
 <span id="cb17-21"><a href="#cb17-21" tabindex="-1"></a><span class="co">#&gt;      Number of iterations:  1 </span></span>
-<span id="cb17-22"><a href="#cb17-22" tabindex="-1"></a><span class="co">#&gt;      Convergence criteria: parameters= 8.1e-11 </span></span>
-<span id="cb17-23"><a href="#cb17-23" tabindex="-1"></a><span class="co">#&gt;                          : likelihood= 5.9e-10 </span></span>
-<span id="cb17-24"><a href="#cb17-24" tabindex="-1"></a><span class="co">#&gt;                          : second derivatives= 9.7e-11 </span></span>
+<span id="cb17-22"><a href="#cb17-22" tabindex="-1"></a><span class="co">#&gt;      Convergence criteria: parameters= 6.1e-11 </span></span>
+<span id="cb17-23"><a href="#cb17-23" tabindex="-1"></a><span class="co">#&gt;                          : likelihood= 1.7e-10 </span></span>
+<span id="cb17-24"><a href="#cb17-24" tabindex="-1"></a><span class="co">#&gt;                          : second derivatives= 2.8e-11 </span></span>
 <span id="cb17-25"><a href="#cb17-25" tabindex="-1"></a><span class="co">#&gt;  </span></span>
 <span id="cb17-26"><a href="#cb17-26" tabindex="-1"></a><span class="co">#&gt; Goodness-of-fit statistics: </span></span>
 <span id="cb17-27"><a href="#cb17-27" tabindex="-1"></a><span class="co">#&gt;      maximum log-likelihood: -2573.92  </span></span>
@@ -801,31 +800,31 @@ model.</p></li>
 <span id="cb17-35"><a href="#cb17-35" tabindex="-1"></a><span class="co">#&gt; (the class of reference is the last class) </span></span>
 <span id="cb17-36"><a href="#cb17-36" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-37"><a href="#cb17-37" tabindex="-1"></a><span class="co">#&gt;                      coef      Se   Wald p-value</span></span>
-<span id="cb17-38"><a href="#cb17-38" tabindex="-1"></a><span class="co">#&gt; intercept class1  0.02035 0.17455  0.117 0.90720</span></span>
+<span id="cb17-38"><a href="#cb17-38" tabindex="-1"></a><span class="co">#&gt; intercept class1  0.02034 0.17717  0.115 0.90860</span></span>
 <span id="cb17-39"><a href="#cb17-39" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-40"><a href="#cb17-40" tabindex="-1"></a><span class="co">#&gt; Fixed effects in the longitudinal model:</span></span>
 <span id="cb17-41"><a href="#cb17-41" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-42"><a href="#cb17-42" tabindex="-1"></a><span class="co">#&gt;                       coef      Se   Wald p-value</span></span>
-<span id="cb17-43"><a href="#cb17-43" tabindex="-1"></a><span class="co">#&gt; intercept class1   5.38688 0.31864 16.906 0.00000</span></span>
-<span id="cb17-44"><a href="#cb17-44" tabindex="-1"></a><span class="co">#&gt; intercept class2  13.51822 0.49280 27.431 0.00000</span></span>
+<span id="cb17-43"><a href="#cb17-43" tabindex="-1"></a><span class="co">#&gt; intercept class1   5.38687 0.31941 16.865 0.00000</span></span>
+<span id="cb17-44"><a href="#cb17-44" tabindex="-1"></a><span class="co">#&gt; intercept class2  13.51821 0.49377 27.378 0.00000</span></span>
 <span id="cb17-45"><a href="#cb17-45" tabindex="-1"></a><span class="co">#&gt; obstime class1    -0.16632 0.03397 -4.896 0.00000</span></span>
 <span id="cb17-46"><a href="#cb17-46" tabindex="-1"></a><span class="co">#&gt; obstime class2    -0.19019 0.04641 -4.098 0.00004</span></span>
-<span id="cb17-47"><a href="#cb17-47" tabindex="-1"></a><span class="co">#&gt; prevOIAIDS class1 -1.43231 0.31888 -4.492 0.00001</span></span>
-<span id="cb17-48"><a href="#cb17-48" tabindex="-1"></a><span class="co">#&gt; prevOIAIDS class2 -4.81768 0.68296 -7.054 0.00000</span></span>
+<span id="cb17-47"><a href="#cb17-47" tabindex="-1"></a><span class="co">#&gt; prevOIAIDS class1 -1.43232 0.31908 -4.489 0.00001</span></span>
+<span id="cb17-48"><a href="#cb17-48" tabindex="-1"></a><span class="co">#&gt; prevOIAIDS class2 -4.81769 0.68336 -7.050 0.00000</span></span>
 <span id="cb17-49"><a href="#cb17-49" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-50"><a href="#cb17-50" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-51"><a href="#cb17-51" tabindex="-1"></a><span class="co">#&gt; Variance-covariance matrix of the random-effects:</span></span>
 <span id="cb17-52"><a href="#cb17-52" tabindex="-1"></a><span class="co">#&gt;           intercept obstime</span></span>
-<span id="cb17-53"><a href="#cb17-53" tabindex="-1"></a><span class="co">#&gt; intercept  13.59457        </span></span>
+<span id="cb17-53"><a href="#cb17-53" tabindex="-1"></a><span class="co">#&gt; intercept  13.59456        </span></span>
 <span id="cb17-54"><a href="#cb17-54" tabindex="-1"></a><span class="co">#&gt; obstime    -0.24938 0.16877</span></span>
 <span id="cb17-55"><a href="#cb17-55" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb17-56"><a href="#cb17-56" tabindex="-1"></a><span class="co">#&gt;                                     coef      Se</span></span>
-<span id="cb17-57"><a href="#cb17-57" tabindex="-1"></a><span class="co">#&gt; Proportional coefficient class1  0.33971 0.04175</span></span>
+<span id="cb17-57"><a href="#cb17-57" tabindex="-1"></a><span class="co">#&gt; Proportional coefficient class1  0.33971 0.04188</span></span>
 <span id="cb17-58"><a href="#cb17-58" tabindex="-1"></a><span class="co">#&gt; Residual standard error:         1.55098 0.05480</span></span></code></pre></div>
 <div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a><span class="fu">summary</span>(landmarking_object, <span class="at">type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">landmark =</span> <span class="dv">6</span>, <span class="at">horizon =</span> <span class="dv">18</span>)</span>
 <span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = x@survival_datasets[[paste0(landmarks, </span></span>
-<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="co">#&gt;     &quot;-&quot;, horizons)]], model = TRUE, x = TRUE)</span></span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = data, model = TRUE, </span></span>
+<span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="co">#&gt;     x = TRUE)</span></span>
 <span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z      p</span></span>
 <span id="cb18-7"><a href="#cb18-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.3306    1.3918   0.1793 1.843 0.0653</span></span>

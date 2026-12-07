@@ -351,11 +351,11 @@ package</h1>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt; Loading required package: survival</span></span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; ✔ dplyr     1.1.4     ✔ readr     2.1.5</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; ✔ dplyr     1.2.1     ✔ readr     2.2.0</span></span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; ✔ forcats   1.0.1     ✔ stringr   1.6.0</span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; ✔ ggplot2   4.0.2     ✔ tibble    3.3.0</span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; ✔ lubridate 1.9.4     ✔ tidyr     1.3.1</span></span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; ✔ purrr     1.2.0</span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt; ✔ ggplot2   4.0.3     ✔ tibble    3.3.1</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; ✔ lubridate 1.9.5     ✔ tidyr     1.3.2</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; ✔ purrr     1.2.2</span></span>
 <span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt; ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──</span></span>
 <span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; ✖ dplyr::filter() masks stats::filter()</span></span>
 <span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt; ✖ dplyr::lag()    masks stats::lag()</span></span>
@@ -377,22 +377,33 @@ Here is the structure of the dataset.</p>
 <span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;     collapse</span></span>
 <span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; Loading required package: GLMMadaptive</span></span>
 <span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; Loading required package: splines</span></span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;aids&quot;</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>aids<span class="sc">$</span>patient <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(aids<span class="sc">$</span>patient)</span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="fu">str</span>(aids)</span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; &#39;data.frame&#39;:    1405 obs. of  12 variables:</span></span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;  $ patient: num  1 1 1 2 2 2 2 3 3 3 ...</span></span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt;  $ Time   : num  17 17 17 19 19 ...</span></span>
-<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt;  $ death  : int  0 0 0 0 0 0 0 1 1 1 ...</span></span>
-<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;  $ CD4    : num  10.68 8.43 9.43 6.32 8.12 ...</span></span>
-<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt;  $ obstime: int  0 6 12 0 6 12 18 0 2 6 ...</span></span>
-<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt;  $ drug   : Factor w/ 2 levels &quot;ddC&quot;,&quot;ddI&quot;: 1 1 1 2 2 2 2 2 2 2 ...</span></span>
-<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;  $ gender : Factor w/ 2 levels &quot;female&quot;,&quot;male&quot;: 2 2 2 2 2 2 2 1 1 1 ...</span></span>
-<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="co">#&gt;  $ prevOI : Factor w/ 2 levels &quot;noAIDS&quot;,&quot;AIDS&quot;: 2 2 2 1 1 1 1 2 2 2 ...</span></span>
-<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a><span class="co">#&gt;  $ AZT    : Factor w/ 2 levels &quot;intolerance&quot;,..: 1 1 1 1 1 1 1 1 1 1 ...</span></span>
-<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="co">#&gt;  $ start  : int  0 6 12 0 6 12 18 0 2 6 ...</span></span>
-<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt;  $ stop   : num  6 12 17 6 12 ...</span></span>
-<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt;  $ event  : num  0 0 0 0 0 0 0 0 0 1 ...</span></span></code></pre></div>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;JMbayes2&#39;</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:GLMMadaptive&#39;:</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a><span class="co">#&gt;     mixed_model</span></span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:nlme&#39;:</span></span>
+<span id="cb2-16"><a href="#cb2-16" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-17"><a href="#cb2-17" tabindex="-1"></a><span class="co">#&gt;     lme</span></span>
+<span id="cb2-18"><a href="#cb2-18" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:survival&#39;:</span></span>
+<span id="cb2-19"><a href="#cb2-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb2-20"><a href="#cb2-20" tabindex="-1"></a><span class="co">#&gt;     coxph</span></span>
+<span id="cb2-21"><a href="#cb2-21" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;aids&quot;</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" tabindex="-1"></a>aids<span class="sc">$</span>patient <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(aids<span class="sc">$</span>patient)</span>
+<span id="cb2-23"><a href="#cb2-23" tabindex="-1"></a><span class="fu">str</span>(aids)</span>
+<span id="cb2-24"><a href="#cb2-24" tabindex="-1"></a><span class="co">#&gt; &#39;data.frame&#39;:    1405 obs. of  12 variables:</span></span>
+<span id="cb2-25"><a href="#cb2-25" tabindex="-1"></a><span class="co">#&gt;  $ patient: num  1 1 1 2 2 2 2 3 3 3 ...</span></span>
+<span id="cb2-26"><a href="#cb2-26" tabindex="-1"></a><span class="co">#&gt;  $ Time   : num  17 17 17 19 19 ...</span></span>
+<span id="cb2-27"><a href="#cb2-27" tabindex="-1"></a><span class="co">#&gt;  $ death  : int  0 0 0 0 0 0 0 1 1 1 ...</span></span>
+<span id="cb2-28"><a href="#cb2-28" tabindex="-1"></a><span class="co">#&gt;  $ CD4    : num  10.68 8.43 9.43 6.32 8.12 ...</span></span>
+<span id="cb2-29"><a href="#cb2-29" tabindex="-1"></a><span class="co">#&gt;  $ obstime: int  0 6 12 0 6 12 18 0 2 6 ...</span></span>
+<span id="cb2-30"><a href="#cb2-30" tabindex="-1"></a><span class="co">#&gt;  $ drug   : Factor w/ 2 levels &quot;ddC&quot;,&quot;ddI&quot;: 1 1 1 2 2 2 2 2 2 2 ...</span></span>
+<span id="cb2-31"><a href="#cb2-31" tabindex="-1"></a><span class="co">#&gt;  $ gender : Factor w/ 2 levels &quot;female&quot;,&quot;male&quot;: 2 2 2 2 2 2 2 1 1 1 ...</span></span>
+<span id="cb2-32"><a href="#cb2-32" tabindex="-1"></a><span class="co">#&gt;  $ prevOI : Factor w/ 2 levels &quot;noAIDS&quot;,&quot;AIDS&quot;: 2 2 2 1 1 1 1 2 2 2 ...</span></span>
+<span id="cb2-33"><a href="#cb2-33" tabindex="-1"></a><span class="co">#&gt;  $ AZT    : Factor w/ 2 levels &quot;intolerance&quot;,..: 1 1 1 1 1 1 1 1 1 1 ...</span></span>
+<span id="cb2-34"><a href="#cb2-34" tabindex="-1"></a><span class="co">#&gt;  $ start  : int  0 6 12 0 6 12 18 0 2 6 ...</span></span>
+<span id="cb2-35"><a href="#cb2-35" tabindex="-1"></a><span class="co">#&gt;  $ stop   : num  6 12 17 6 12 ...</span></span>
+<span id="cb2-36"><a href="#cb2-36" tabindex="-1"></a><span class="co">#&gt;  $ event  : num  0 0 0 0 0 0 0 0 0 1 ...</span></span></code></pre></div>
 </div>
 <div id="initialising-the-landmarking-analysis-for-cross-validation" class="section level2">
 <h2>Initialising the landmarking analysis for cross-validation</h2>
@@ -461,7 +472,7 @@ test set when calling <code>fit_longitudinal()</code>,
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="fu">fit_longitudinal</span>(</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>    <span class="at">landmarks =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>),</span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lme4&quot;</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (obstime <span class="sc">|</span> patient),</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient),</span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    <span class="at">dynamic_covariates =</span> <span class="fu">c</span>(<span class="st">&quot;CD4&quot;</span>),</span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>    <span class="at">validation_fold =</span> <span class="dv">5</span></span>
 <span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
@@ -483,7 +494,9 @@ test set when calling <code>fit_longitudinal()</code>,
 <span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a>    <span class="at">landmarks =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>),</span>
 <span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a>    <span class="at">horizons =</span> <span class="dv">12</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>),</span>
 <span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>    <span class="at">validation_fold =</span> <span class="dv">5</span></span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>  )</span></code></pre></div>
+<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a>  )</span>
+<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co">#&gt; Warning: the &#39;findbars&#39; function has moved to the reformulas package. Please update your imports, or ask an upstream package maintainer to do so.</span></span>
+<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co">#&gt; This warning is displayed once per session.</span></span></code></pre></div>
 <p>We can also use <code>summary()</code> to print parameter estimates.
 Note that this time the sample size is smaller, because we have held out
 part of the original dataset for validation.</p>
@@ -492,22 +505,21 @@ part of the original dataset for validation.</p>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>        <span class="at">landmark =</span> <span class="dv">6</span>,</span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>        <span class="at">dynamic_covariate =</span> <span class="st">&quot;CD4&quot;</span>)</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; Linear mixed model fit by REML [&#39;lmerMod&#39;]</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; Formula: value ~ prevOI + obstime + (obstime | patient)</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; Formula: value ~ prevOI + obstime + (1 | patient)</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;    Data: dataframe</span></span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 4254.095</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; REML criterion at convergence: 4261.615</span></span>
 <span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt; Random effects:</span></span>
-<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Std.Dev. Corr </span></span>
-<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 4.1594        </span></span>
-<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;           obstime     0.2385   -0.09</span></span>
-<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  Residual             1.6248        </span></span>
-<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Number of obs: 851, groups:  patient, 320</span></span>
-<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; Fixed Effects:</span></span>
-<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; (Intercept)   prevOIAIDS      obstime  </span></span>
-<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt;      10.321       -4.311       -0.176</span></span></code></pre></div>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  Groups   Name        Std.Dev.</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  patient  (Intercept) 4.125   </span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;  Residual             1.776   </span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; Number of obs: 851, groups:  patient, 320</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt; Fixed Effects:</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt; (Intercept)   prevOIAIDS      obstime  </span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt;     10.3236      -4.3140      -0.1758</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">summary</span>(landmarking_object, <span class="at">type =</span> <span class="st">&quot;survival&quot;</span>, <span class="at">landmark =</span> <span class="dv">6</span>, <span class="at">horizon =</span> <span class="dv">18</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = x@survival_datasets[[paste0(landmarks, </span></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;     &quot;-&quot;, horizons)]], model = TRUE, x = TRUE)</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; survival::coxph(formula = formula, data = data, model = TRUE, </span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt;     x = TRUE)</span></span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;           coef exp(coef) se(coef)     z     p</span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; drugddI 0.2306    1.2594   0.2019 1.142 0.253</span></span>
@@ -568,7 +580,7 @@ cross-validation:</p>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a>    <span class="fu">fit_longitudinal</span>(</span>
 <span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a>      <span class="at">landmarks =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">8</span>),</span>
 <span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a>      <span class="at">method =</span> <span class="st">&quot;lme4&quot;</span>,</span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>      <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (obstime <span class="sc">|</span> patient),</span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a>      <span class="at">formula =</span> value <span class="sc">~</span> prevOI <span class="sc">+</span> obstime <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">|</span> patient),</span>
 <span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a>      <span class="at">dynamic_covariates =</span> <span class="fu">c</span>(<span class="st">&quot;CD4&quot;</span>),</span>
 <span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a>      <span class="at">validation_fold =</span> k</span>
 <span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
